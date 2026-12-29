@@ -1,12 +1,36 @@
-# React + Vite
+# 💬 Social App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A Facebook-style social network built with React.**
 
-Currently, two official plugins are available:
+🌐 [Live demo](https://social-app-brown-gamma.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🎯 The problem
 
-## Expanding the ESLint configuration
+A social feed changes all the time: new posts, new comments, deleted posts. The interface has to stay in sync without reloading the page.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 💡 The solution
+
+- 📝 Create and delete posts
+- 💭 Read and write comments
+- 👤 User profiles with their own posts
+- 🔐 Register, log in and protected pages
+- 🌙 Dark mode
+- ⚡ React Query keeps the feed fresh and caches server data
+
+## 🧰 Tech stack
+
+React 19 · Vite · Tailwind CSS 4 · React Query · React Router · React Hook Form · Zod · Axios
+
+## 🚀 Run locally
+
+```bash
+git clone https://github.com/Taghreed103/SocialApp.git
+cd SocialApp
+npm install
+npm run dev
+```
+
+
+## 👩‍💻 Author
+
+**Taghreed Said**, Product Designer · [Portfolio](https://taghreed-said.vercel.app) · [LinkedIn](https://www.linkedin.com/in/taghreed-said) · [Behance](https://www.behance.net/taghreedSaid)
