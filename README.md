@@ -2,7 +2,7 @@
 
 **A Facebook-style social network built with React.**
 
-🌐 [Live demo](https://social-app-brown-gamma.vercel.app)
+🌐 [Live demo](https://taghreed103.github.io/SocialApp/)
 
 ## 🎯 The problem
 
