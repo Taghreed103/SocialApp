@@ -4,13 +4,22 @@
 
 🌐 [Live demo](https://taghreed103.github.io/SocialApp/)
 
+## 📸 Screenshots
+
+![A post with a photo in the light theme: header, author, Arabic text and a like](docs/screenshots/post-light.jpg)
+
+**Dark mode**
+
+![The same post in dark mode](docs/screenshots/post-dark.jpg)
+
 ## 🎯 The problem
 
 A social feed changes all the time: new posts, new comments, deleted posts. The interface has to stay in sync without reloading the page.
 
 ## 💡 The solution
 
-- 📝 Create and delete posts
+- 📝 Create posts with a photo, and delete them
+- 👍 Like posts
 - 💭 Read and write comments
 - 👤 User profiles with their own posts
 - 🔐 Register, log in and protected pages
