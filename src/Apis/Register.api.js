@@ -1,10 +1,6 @@
+import api from "./client";
 
-
-import  axios  from  'axios'; 
-export    async function  addUser(dataForm){
-    
-
-  const   {data}=    await axios.post("https://linked-posts.routemisr.com/users/signup", dataForm);
-   return  data; 
-
+export async function addUser(dataForm) {
+  const { data } = await api.post("/users/signup", dataForm);
+  return data;
 }

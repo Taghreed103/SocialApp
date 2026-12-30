@@ -1,24 +1,2 @@
-import axios from "axios";
-
-
-
-
-
-export  async function getUserProfile(userId){
- const token = localStorage.getItem("token");
-
-  if (!token) {
-    throw new Error("Token not found");
-  }
-    const  response = await axios.get(`https://linked-posts.routemisr.com/users/${userId}`,
-      {headers: {
-           token
-}}
-
-    )  
-
-        
-
-return response.data ;
-
-}
+// Not used yet: the profile page reads the signed-in user from userdata.api.js
+export { getUserData as getUserProfile } from "./userdata.api";
