@@ -13,18 +13,16 @@ export default function Profile() {
   const { id } = useParams();
   const { userData } = useContext(auth);
 
-  const { data, isLoading, error, isError } = useQuery({
+  const { isLoading, error, isError } = useQuery({
     queryKey: ["profile", id],
     queryFn: () => getUserData(id),
   });
-console.log("data", data);
 
     const {data:userPosts} = useQuery({
     queryKey: ["userPosts", id],
     queryFn: () => getUserPosts(id),
   });
 
-console.log("hook", userPosts);
 
   if (isLoading) return <Loading />;
   if (isError) {

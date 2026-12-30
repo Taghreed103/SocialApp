@@ -11,6 +11,7 @@ import { useForm } from 'react-hook-form'
 import { Link ,useNavigate } from 'react-router-dom';
 import { useContext, useState } from "react";
 import { loginFun } from "../Apis/Login.api";
+import { errorMessage } from "../Apis/client";
 import {LoginScheme} from '../Components/lib/Login.scheme'
 import Feedback from "./Feedback";
 import { auth } from "../Context/Auth.context";
@@ -48,23 +49,21 @@ mode:"onChange"
    try {
   
      const res = await loginFun(data);
-     console.log(res)
-     if(res.message==="success"){
+     if(res.success){
   
-     console.log(res); 
      setLoad(false);
      setError("")
+     // save the token first: /home is protected and reads it
+     localStorage.setItem("token" , res.data.token);
+     setIslogin(res.data.token);
      navigate('/home')
-     localStorage.setItem("token" , res.token);
-      //res.token
-     setIslogin(res.token);
      }
   
    } 
    
    catch (errors) {
      setLoad(false);
-     setError(errors?.response?.data?.error);
+     setError(errorMessage(errors));
     
    }
   
@@ -134,7 +133,7 @@ mode:"onChange"
 
          
 
-          <button className="btn">
+          <button className="btn" disabled={load}>
 
    {load?<Loading></Loading>:"Login"}
 

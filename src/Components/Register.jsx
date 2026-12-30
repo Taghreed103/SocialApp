@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterScheme } from "./lib/Register.scheme";
 import Feedback from "./Feedback";
 import { addUser } from "../Apis/Register.api";
+import { errorMessage } from "../Apis/client";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 export default function Register() {
@@ -37,9 +38,8 @@ const navigate= useNavigate();
  try {
 
    const res = await addUser(data);
-   if(res.message==="success"){
+   if(res.success){
 
-   console.log(res); 
    setLoad(false);
    setError("")
    navigate('/login')
@@ -50,7 +50,7 @@ const navigate= useNavigate();
  
  catch (errors) {
    setLoad(false);
-   setError(errors?.response?.data?.error);
+   setError(errorMessage(errors));
   
  }
 
@@ -211,7 +211,7 @@ const navigate= useNavigate();
           </div>
           {errors.gender&& <Feedback   msg={errors.gender.message}></Feedback> }
 
-          <button className="btn">
+          <button className="btn" disabled={load}>
 
            {load?<i   className="fa-solid fa-spin fa-spinner text-danger">  </i>:"Register"}
             

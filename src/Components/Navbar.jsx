@@ -9,16 +9,18 @@ const{ islogin,setIslogin , userData} = useContext(auth)
   
 const{toggle,theme} =useContext(mode)
 
- const navigate = useNavigate    
+ const navigate = useNavigate();
 
   
 
 
-function  logout(){
+function  logout(e){
+
+  e.preventDefault();
 
   setIslogin(null);
-  localStorage.remove("token");
-  navigate("/")
+  localStorage.removeItem("token");
+  navigate("/login")
 }
   return (
 <>
