@@ -26,11 +26,19 @@ import { getUserData } from "../Apis/userdata.api";
 
           setIslogin(localStorage.getItem("token"));
 
-          getUserDataFun()
+          // an expired token must not leave the app half signed in
+          getUserDataFun().catch((err) => {
+            if (err?.response?.status === 401) {
+              localStorage.removeItem("token");
+              setIslogin(null);
+            }
+          })
+       } else {
+          setUserData(null);
        }
 
 
-        },[]);
+        },[islogin]);
 
         return <auth.Provider   value={{islogin,setIslogin , userData}} >
 
