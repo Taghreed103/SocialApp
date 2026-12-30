@@ -1,38 +1,11 @@
-import axios from "axios";
+import api from "../client";
 
 export async function getPosts() {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    throw new Error("Token not found");
-  }
-  const response = await axios.get(
-    "https://linked-posts.routemisr.com/posts?sort=-createdAt",
-    {
-      headers: {
-        token,
-      },
-    }
-  );
-
-  return response.data;
+  const { data } = await api.get("/posts");
+  return data.data;
 }
 
-
 export async function getUserPosts(userId) {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    throw new Error("Token not found");
-  }
-  const response = await axios.get(
-    `https://linked-posts.routemisr.com/users/${userId}/posts`,
-    {
-      headers: {
-        token,
-      },
-    }
-  );
-
-  return response.data;
+  const { data } = await api.get("/posts", { params: { user: userId } });
+  return data.data;
 }

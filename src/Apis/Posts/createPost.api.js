@@ -1,22 +1,6 @@
-import axios from "axios";
+import api from "../client";
 
-export  async function createPost(formData){
- const token = localStorage.getItem("token");
-
-  if (!token) {
-    throw new Error("Token not found");
-  }
-    const  response = await axios.post("https://linked-posts.routemisr.com/posts",formData, 
-      {headers: {
-           token,
-          "content-type" :"multipart/form-data"
-
-}}
-
-    )  
-
-        
-
-return response.data ;
-
+export async function createPost(formData) {
+  const { data } = await api.post("/posts", formData);
+  return data.data.post;
 }
